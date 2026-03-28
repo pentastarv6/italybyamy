@@ -494,6 +494,7 @@ main,
 
 .service-section {
   margin-top: 1rem;
+  overflow: hidden;
   transition: transform 320ms ease, background 320ms ease, border-color 320ms ease;
 }
 
@@ -506,6 +507,33 @@ main,
 .service-main {
   display: grid;
   gap: 1rem;
+}
+
+.service-main-actions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.service-section .detail-list,
+.service-section .service-gallery,
+.service-section .subsection-grid,
+.service-section .custom-cta {
+  max-height: 1200px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: max-height 380ms ease, opacity 300ms ease, transform 300ms ease, margin-top 300ms ease;
+}
+
+.service-section.is-compact .detail-list,
+.service-section.is-compact .service-gallery,
+.service-section.is-compact .subsection-grid,
+.service-section.is-compact .custom-cta {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-8px);
+  margin-top: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .detail-list {

@@ -20,6 +20,17 @@ const brandConfig = {
 
 const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;
 
+const serviceActionLabels: Record<Language, { open: string; collapse: string }> = {
+  en: {
+    open: 'Open full experience',
+    collapse: 'Back to compact view',
+  },
+  th: {
+    open: 'เปิดรายละเอียดทั้งหมด',
+    collapse: 'ย่อกลับเป็นแบบกะทัดรัด',
+  },
+};
+
 const galleryLabels = {
   en: {
     vineyard: 'Vineyard sunset route',
@@ -441,6 +452,11 @@ function App() {
     window.gtag?.('event', 'select_service', { service_id: serviceId, language });
   };
 
+  const handleCollapseService = () => {
+    setActiveService(null);
+    window.gtag?.('event', 'collapse_service', { language });
+  };
+
   const renderGalleryCard = (label: string, modifier: string) => (
     <div className={`gallery-card ${modifier}`} aria-hidden="true">
       <span>{label}</span>
@@ -583,10 +599,11 @@ function App() {
         {serviceMeta.map((meta, index) => {
           const service = copy.services[meta.id];
           const isActive = activeService === meta.id;
+          const isCompact = activeService !== meta.id;
 
           return (
             <section
-              className={`service-section ${isActive ? 'is-active' : ''}`}
+              className={`service-section ${isActive ? 'is-active' : ''} ${isCompact ? 'is-compact' : ''}`}
               id={meta.id}
               key={meta.id}
               ref={(element) => {
@@ -604,6 +621,18 @@ function App() {
                       <li key={detail}>{detail}</li>
                     ))}
                   </ul>
+
+                  <div className="service-main-actions">
+                    {isCompact ? (
+                      <button className="secondary-button" onClick={() => handleSelectService(meta.id)} type="button">
+                        {serviceActionLabels[language].open}
+                      </button>
+                    ) : (
+                      <button className="secondary-button" onClick={handleCollapseService} type="button">
+                        {serviceActionLabels[language].collapse}
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 <div className={`service-gallery service-gallery--${meta.id} reveal-up delay-${index + 1}`}>
